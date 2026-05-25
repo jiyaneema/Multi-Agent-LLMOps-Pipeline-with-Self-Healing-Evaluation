@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "question": "What is the difference between narrow AI and general AI according to the fundamentals document?",
+    "reference_answer": "Narrow AI is built for specific tasks like spam filtering or recommendation and does not generalize to unrelated domains without retraining. General AI is a hypothetical system with broad, human-like intelligence that can adapt across many tasks. The document notes that current production systems are overwhelmingly narrow AI.",
+    "source_doc": "ai_fundamentals.txt"
+  },
+  {
+    "id": 2,
+    "question": "How does supervised learning differ from unsupervised learning in terms of training data and goals?",
+    "reference_answer": "Supervised learning uses labeled input-output pairs and learns to predict known targets, such as class labels or numeric values. Unsupervised learning uses unlabeled data and aims to discover structure, like clusters or compressed representations. The key distinction is whether explicit target labels are provided during training.",
+    "source_doc": "ai_fundamentals.txt"
+  },
+  {
+    "id": 3,
+    "question": "What are the core training steps described for a neural network in the AI fundamentals text?",
+    "reference_answer": "The process starts with generating predictions and computing a loss that measures error against true targets. Backpropagation then calculates how each weight contributed to that error, and gradient descent updates the weights to reduce loss. Repeating this over many examples helps the network learn useful representations.",
+    "source_doc": "ai_fundamentals.txt"
+  },
+  {
+    "id": 4,
+    "question": "Why are metrics beyond accuracy needed when evaluating AI systems?",
+    "reference_answer": "Accuracy can hide important failure patterns, especially in imbalanced or high-risk tasks. The document highlights precision, recall, F1, and calibration as often more informative depending on context. It also emphasizes fairness, robustness, and other non-accuracy concerns for responsible deployment.",
+    "source_doc": "ai_fundamentals.txt"
+  },
+  {
+    "id": 5,
+    "question": "What is the role of self-supervised learning in situations with limited labeled data?",
+    "reference_answer": "Self-supervised learning creates supervisory signals from the data itself, such as predicting masked tokens. This enables large-scale representation learning without manual labels. It is valuable when labeled examples are scarce but unlabeled data is abundant.",
+    "source_doc": "ai_fundamentals.txt"
+  },
+  {
+    "id": 6,
+    "question": "What is the attention mechanism in transformers, and why is it important for LLMs?",
+    "reference_answer": "Attention computes query, key, and value vectors for tokens, then uses similarity scores to weight relevant context dynamically. This allows the model to focus on important words even when they are far apart in a sequence. It is critical because it enables strong long-range dependency modeling in LLMs.",
+    "source_doc": "llm_concepts.txt"
+  },
+  {
+    "id": 7,
+    "question": "Why do transformers need positional encodings if they already use attention?",
+    "reference_answer": "Attention alone does not encode token order, so sequences with shuffled words could look similar. Positional encodings inject order information so the model can distinguish positions in the sequence. This is necessary for coherent understanding and generation, especially with longer contexts.",
+    "source_doc": "llm_concepts.txt"
+  },
+  {
+    "id": 8,
+    "question": "How does supervised fine-tuning differ from pretraining in LLM development?",
+    "reference_answer": "Pretraining is typically self-supervised and teaches broad language patterns by next-token prediction on massive corpora. Supervised fine-tuning uses curated prompt-response pairs to teach task behavior and instruction following. In short, pretraining builds general competence, while SFT aligns the model for user-facing tasks.",
+    "source_doc": "llm_concepts.txt"
+  },
+  {
+    "id": 9,
+    "question": "What are two practical advantages of RAG over full model fine-tuning?",
+    "reference_answer": "RAG can be updated by changing the external knowledge base without retraining model weights, making maintenance faster. It also improves traceability by grounding responses in retrieved source chunks. Fine-tuning, by contrast, embeds knowledge into parameters and is usually more expensive to update.",
+    "source_doc": "llm_concepts.txt"
+  },
+  {
+    "id": 10,
+    "question": "According to the LLM concepts document, when is a hybrid fine-tuning plus RAG strategy useful?",
+    "reference_answer": "A hybrid strategy is useful when you want both behavioral adaptation and fresh factual grounding. Fine-tuning can shape response style or domain behavior, while RAG supplies up-to-date and organization-specific knowledge at query time. This combination balances quality, adaptability, and operational cost.",
+    "source_doc": "llm_concepts.txt"
+  },
+  {
+    "id": 11,
+    "question": "What is MLOps, and how is it different from doing one-off ML experiments?",
+    "reference_answer": "MLOps applies engineering discipline to the full ML lifecycle so models are reproducible, deployable, and maintainable in production. Unlike one-off experiments, it emphasizes observability, rollback, governance, and long-term reliability. Its goal is sustained business value rather than isolated notebook success.",
+    "source_doc": "mlops_guide.txt"
+  },
+  {
+    "id": 12,
+    "question": "How do data drift and concept drift differ in production monitoring?",
+    "reference_answer": "Data drift is a shift in the distribution of incoming inputs compared with training data. Concept drift is a change in the relationship between inputs and the target outcome itself. Both can degrade performance, but concept drift specifically means the learned mapping becomes less valid over time.",
+    "source_doc": "mlops_guide.txt"
+  },
+  {
+    "id": 13,
+    "question": "What is the purpose of canary deployment for ML models?",
+    "reference_answer": "Canary deployment routes a small portion of live traffic to a new model before full rollout. Teams monitor key metrics and only increase traffic if performance remains healthy. This approach reduces deployment risk by catching regressions early under real traffic conditions.",
+    "source_doc": "mlops_guide.txt"
+  },
+  {
+    "id": 14,
+    "question": "What does CI/CD for ML include beyond traditional software CI/CD?",
+    "reference_answer": "ML CI/CD includes standard code testing and packaging, but also data quality checks, model validation gates, and reproducibility controls. Many pipelines add continuous training triggers to retrain on fresh data under policy constraints. The result is faster, safer model iteration with data-aware safeguards.",
+    "source_doc": "mlops_guide.txt"
+  },
+  {
+    "id": 15,
+    "question": "Why is experiment tracking and model registry usage important in MLOps?",
+    "reference_answer": "Experiment tracking logs hyperparameters, data versions, code versions, and metrics so teams can reproduce and compare runs. A model registry then manages promotion through stages like staging and production with governance metadata. Together they provide transparency, auditability, and controlled releases.",
+    "source_doc": "mlops_guide.txt"
+  }
+]
+

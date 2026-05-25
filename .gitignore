@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+chroma_db/
+.chroma/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
