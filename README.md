@@ -29,7 +29,7 @@ flowchart LR
 - 4-agent LangGraph stateful pipeline
 - Automated RAGAS evaluation (faithfulness, relevance, context precision)
 - Self-healing: rewrites system prompt when quality drops below threshold
-- Full LangSmith observability — every agent call is traced
+- Full LangSmith observability, every agent call is traced
 - FastAPI REST backend with Swagger docs
 - Streamlit visual dashboard with real-time metrics
 
