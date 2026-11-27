@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      # conftest.py purges these at import time, but setting them empty keeps a
+      # self-hosted runner's ambient secrets from reaching the suite at all.
+      OPENAI_API_KEY: ""
+      LANGCHAIN_TRACING_V2: "false"
+      RAGAS_DO_NOT_TRACK: "true"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # requires-python is pinned to ==3.14.*, so the toolchain is installed
+      # rather than taken from the runner image.
+      - name: Install Python 3.14
+        run: uv python install 3.14
+
+      # --frozen fails the build if uv.lock drifts from pyproject.toml instead of
+      # silently resolving a different dependency set than the one tested locally.
+      - name: Sync dependencies
+        run: uv sync --extra dev --frozen
+
+      - name: Lint (ruff)
+        run: uv run ruff check .
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check .
+
+      - name: Type check (mypy)
+        run: uv run mypy .
+
+      # The suite stubs every model call, so it needs no API key and no network.
+      - name: Tests
+        run: uv run pytest -q

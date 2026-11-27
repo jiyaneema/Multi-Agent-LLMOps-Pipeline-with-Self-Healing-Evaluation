@@ -1,0 +1,211 @@
+[project]
+name = "llmops-pipeline"
+version = "1.0.0"
+description = "Multi-agent LLMOps pipeline with RAG, RAGAS evaluation, and self-healing prompts"
+readme = "README.md"
+requires-python = "==3.14.*"
+
+# ---------------------------------------------------------------------------
+# Every pin below was verified to have a CPython 3.14 (cp314) or abi3 wheel on
+# macOS arm64, macOS x86_64, Windows x86_64 and manylinux x86_64. The goal is a
+# binary-only install on every platform: no compiler, no Rust toolchain.
+# ---------------------------------------------------------------------------
+dependencies = [
+    # --- Orchestration -----------------------------------------------------
+    # `langchain` and `langchain-community` are NOT direct dependencies.
+    # langchain 1.0 removed `langchain.text_splitter` outright, and the only
+    # thing this project ever used from those packages was the text splitter.
+    # langchain-community is still pulled in transitively by ragas (see below).
+    "langchain-core==1.6.9",
+    "langchain-openai==1.7.0",
+    "langchain-text-splitters==1.1.3",
+    "langgraph==1.2.14",
+
+    # --- Vector store ------------------------------------------------------
+    # Qdrant rather than Chroma, deliberately. ChromaDB's Rust bindings have
+    # open Windows defects (hang on collection.add, segfault on query, and an
+    # import-time DLL failure without the VC++ Redistributable), and the old
+    # non-Rust SegmentAPI fallback is unusable on 3.14 because it needs hnswlib,
+    # which has no cp314 wheel. qdrant-client is pure Python, so there is no
+    # compiled vector engine that can crash on any platform. This swap also
+    # drops onnxruntime and ~60 transitive packages.
+    #
+    # Intel Macs remain unsupported on 3.14 independently of this choice: torch
+    # has no cp314 wheel for macOS x86_64 at any version, so
+    # sentence-transformers cannot resolve there. Intel Mac needs Python 3.13.
+    "langchain-qdrant==1.1.0",
+    "qdrant-client==1.19.1",
+
+    # --- Embeddings (local, no API cost) -----------------------------------
+    # torch is declared directly only so [tool.uv.sources] below can route the
+    # Linux build to the CPU wheel index; uv.sources does not apply to purely
+    # transitive dependencies. The range is left open because the available
+    # macOS arm64 wheel floor differs from Windows/Linux.
+    "sentence-transformers==6.1.0",
+    "torch>=2.9,<3",
+
+    # --- Evaluation --------------------------------------------------------
+    # ragas 0.4.3 unconditionally imports
+    # `langchain_community.chat_models.vertexai`, which langchain-community
+    # 0.4.2 deleted. Without this exact pin, `import ragas` raises
+    # ModuleNotFoundError on a clean install.
+    "ragas==0.4.3",
+    "langchain-community==0.4.1",
+
+    # --- OpenAI client -----------------------------------------------------
+    # Capped at 3.3.0 on purpose. ragas -> instructor requires jiter<0.15 while
+    # openai>=3.26 requires jiter>=0.16, which is unsatisfiable. 3.3.0 is the
+    # newest openai that co-resolves with ragas.
+    "openai==3.3.0",
+
+    # --- API ---------------------------------------------------------------
+    # Plain uvicorn, not uvicorn[standard]: the extra adds watchfiles,
+    # websockets and uvloop compiled surface for no benefit on a small app.
+    # (uvloop is already correctly excluded on Windows by upstream markers.)
+    "fastapi==0.143.0",
+    "uvicorn==0.54.0",
+    "slowapi==0.1.10",
+
+    # --- UI ----------------------------------------------------------------
+    # streamlit 1.65.0 bundles plotly.js ^4.1.1 and plotly 7.1.0 ships
+    # plotly.js 4.1.1 - an exact match. Do not bump either independently or
+    # charts silently degrade with no error (st.plotly_chart serializes with
+    # validate=False, so unknown attributes are dropped by the renderer).
+    "streamlit==1.65.0",
+    "plotly==7.1.0",
+    "pandas==3.0.6",
+    # pinned because streamlit excludes 25.0.0 and caps <26 while datasets
+    # (via ragas) requires >=24.0.0
+    "pyarrow==25.0.1",
+
+    # --- Shared ------------------------------------------------------------
+    "numpy==2.5.3",
+    "requests==2.34.2",
+    "python-dotenv==1.2.4",
+    "pypdf==6.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+
+    # The source already carries `# noqa: PLC0415`, `# noqa: BLE001` and
+    # `# noqa: E402` suppressions, which are ruff rule codes. Without ruff
+    # actually declared and configured those comments are dead text that no
+    # tool validates, and RUF100 cannot report the ones that went stale.
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+]
+
+[tool.pytest.ini_options]
+# pytest-asyncio 1.x will not auto-collect async tests without this
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+# ---------------------------------------------------------------------------
+# Lint
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py314"
+# 88 would split prompt text and HTML f-strings, which hurts readability more
+# than the extra columns cost.
+line-length = 100
+extend-exclude = [".venv", "qdrant_db", "data"]
+
+[tool.ruff.lint]
+# Chosen to cover the rule families the code already suppresses inline (PL,
+# BLE, E) plus the ones that protect the invariants this project cares about:
+# TRY/EM for error handling, PTH for pathlib use, RUF100 to flag any `noqa`
+# that has since become unnecessary.
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4",
+    "SIM", "RET", "PTH", "BLE", "TRY", "PL", "RUF",
+]
+ignore = [
+    # The project deliberately uses f-strings and inline strings in `raise`
+    # for messages that are read by humans in a log line, not reused.
+    "EM101", "EM102", "TRY003",
+    # Agent nodes legitimately have many branches: each one is a distinct
+    # documented failure exit that returns its own state patch.
+    "PLR0911", "PLR0912",
+    # Scores like 0.7 and limits like 2000 are named constants already where
+    # it matters; flagging every remaining literal is noise here.
+    "PLR2004",
+    # The core invariant of this pipeline is that a node never raises: it
+    # converts any provider failure into a `status="failed"` state patch. A
+    # narrow `except` would let an unanticipated provider error escape and
+    # kill the graph run, which is the exact bug the broad catch prevents.
+    "BLE001",
+    # The embedding model and the RAGAS judge are loaded once per process on
+    # purpose; a module-level cache is the cheapest way to express that.
+    "PLW0603",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert on private helpers and use long inline fixture data.
+"tests/*" = ["PLR2004", "PLC0415", "E501", "PLR0913", "N818"]
+# Long lines here are prompt text and HTML markup that must stay on one line.
+"agents/healer_agent.py" = ["E501"]
+"rag/retriever.py" = ["E501"]
+"frontend/ui_theme.py" = ["E501"]
+
+[tool.ruff.lint.pylint]
+# `evaluate_row` takes six: the four RAGAS inputs plus the injected judge and
+# embeddings that let the tests run without a provider.
+max-args = 6
+
+[tool.ruff.lint.isort]
+known-first-party = ["agents", "api", "eval", "frontend", "pipeline", "rag", "storage"]
+
+# ---------------------------------------------------------------------------
+# Types
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.14"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_return_any = true
+# The suite drives the app through duck-typed fakes and a TestClient whose
+# responses are deliberately loosely typed, so strict checking there reports
+# shape mismatches that the tests exist to assert rather than real defects.
+exclude = ['^\.venv/', '^qdrant_db/', '^tests/']
+
+# langchain, ragas, qdrant, sentence-transformers and streamlit ship either no
+# stubs or incomplete ones. Typing our own code strictly is the goal; chasing
+# third-party `Any` is not.
+[[tool.mypy.overrides]]
+module = [
+    "langchain_community.*",
+    "langchain_qdrant.*",
+    "pandas.*",
+    "plotly.*",
+    "qdrant_client.*",
+    "ragas.*",
+    "sentence_transformers.*",
+    "slowapi.*",
+    "streamlit.*",
+]
+ignore_missing_imports = true
+
+[tool.uv]
+# Refuse to build anything from source. If a platform lacks a wheel we want a
+# loud resolution error at lock time, not a silent compiler invocation that
+# fails on a teammate's machine.
+no-build = true
+
+# Default PyPI torch on Linux hard-declares ~16 nvidia-* CUDA packages plus
+# triton, several gigabytes in total. This project only runs MiniLM embeddings
+# on CPU, so the Linux build is routed to PyTorch's CPU-only wheel index.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

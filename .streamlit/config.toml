@@ -1,13 +1,102 @@
+# Streamlit's own theme config, not a convenience duplicate of theme.css.
+#
+# Everything expressible here is set here on purpose. The stylesheet used to
+# re-state the palette, the radii and the fonts through ~60 `!important`
+# declarations aimed at private `data-testid` selectors, which is exactly the
+# surface that breaks on a Streamlit upgrade. Native theme options are a
+# supported contract, so the stylesheet is now free to own only the bespoke
+# components (hero, agent cards, score panel) that have no native equivalent.
+#
+# Keep in sync with frontend/theme.css's `:root` block and the token mirror at
+# the top of frontend/ui_theme.py.
+
 [theme]
 base = "dark"
+
 primaryColor = "#7c3aed"
 backgroundColor = "#0a0b12"
 secondaryBackgroundColor = "#161824"
 textColor = "#f1f5f9"
-font = "sans serif"
+
+# Lifted from the former #94a3b8. Against the hero's lightened gradient wash
+# that grey fell under the 4.5:1 bar, and it is the colour every caption and
+# metric label uses.
+grayTextColor = "#aab7cc"
+
+linkColor = "#7dd3fc"
+borderColor = "rgba(148, 163, 184, 0.18)"
+showWidgetBorder = true
+showSidebarBorder = true
+
+baseRadius = "0.75rem"
+buttonRadius = "0.875rem"
+
+codeBackgroundColor = "#11131f"
+codeTextColor = "#e9d5ff"
+
+dataframeHeaderBackgroundColor = "#1b1e2e"
+dataframeHeaderTextColor = "#cbd5e1"
+dataframeBorderColor = "rgba(148, 163, 184, 0.18)"
+
+# Self-hosted (see static/fonts/) so the app renders its real typeface with no
+# network call. The previous `@import url(fonts.googleapis.com)` at the top of
+# theme.css was render-blocking and silently fell back to the system sans-serif
+# on an offline or firewalled host.
+font = "Outfit, sans-serif"
+headingFont = "Outfit, sans-serif"
+codeFont = "JetBrains Mono, monospace"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+
+# The three RAGAS metric accents first, so a Plotly trace that is not handed an
+# explicit colour still lands on the palette. Mirrors METRIC_COLORS in
+# frontend/ui_theme.py.
+chartCategoricalColors = [
+    "#a78bfa",
+    "#22d3ee",
+    "#f472b6",
+    "#34d399",
+    "#fbbf24",
+    "#f87171",
+]
+
+[theme.sidebar]
+backgroundColor = "#0f111c"
+secondaryBackgroundColor = "#161824"
+borderColor = "rgba(148, 163, 184, 0.14)"
+grayTextColor = "#aab7cc"
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin.woff2"
+weight = "300 800"
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin-ext.woff2"
+weight = "300 800"
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin.woff2"
+weight = "400 600"
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-ext.woff2"
+weight = "400 600"
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
 
 [server]
 headless = true
+# Required for the [[theme.fontFaces]] urls above to resolve.
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

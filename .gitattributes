@@ -1,0 +1,21 @@
+# Normalize all text files to LF in the repository.
+# Without this, editing on Windows rewrites every line ending to CRLF and
+# `git status` reports the whole file as modified even when nothing changed.
+# This repo had 23 files showing 1316 insertions / 1316 deletions of pure
+# line-ending churn before this file existed.
+* text=auto eol=lf
+
+# Binary files: never touch the bytes.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.sqlite3 binary
+*.bin   binary
+
+# Keep generated lockfiles out of diff review noise.
+uv.lock linguist-generated=true

@@ -1,365 +1,725 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-        :root {
-            --bg-deep: #0a0b12;
-            --bg-card: rgba(22, 24, 38, 0.72);
-            --accent-1: #7c3aed;
-            --accent-2: #06b6d4;
-            --accent-3: #f472b6;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --success: #34d399;
-            --warn: #fbbf24;
-        }
-        .stApp {
-            background: radial-gradient(ellipse 120% 80% at 10% -20%, rgba(124, 58, 237, 0.35), transparent 50%),
-                        radial-gradient(ellipse 90% 60% at 90% 0%, rgba(6, 182, 212, 0.25), transparent 45%),
-                        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(244, 114, 182, 0.12), transparent 50%),
-                        var(--bg-deep) !important;
-            font-family: 'Outfit', sans-serif !important;
-            color: var(--text);
-        }
-        [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, rgba(15, 17, 28, 0.95), rgba(10, 11, 18, 0.98)) !important;
-            border-right: 1px solid rgba(148, 163, 184, 0.12);
-        }
-        [data-testid="stSidebar"] * { color: var(--text) !important; }
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-        [data-testid="stSidebar"] label {
-            color: #e2e8f0 !important;
-        }
-        h1, h2, h3, .stMarkdown h1, .stMarkdown h2 { font-family: 'Outfit', sans-serif !important; font-weight: 700 !important; }
-        div[data-testid="stMetric"] {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            border-radius: 16px;
-            padding: 12px 16px;
-            animation: fadeUp 0.6s ease-out both;
-        }
-        .stTabs [data-baseweb="tab-list"] {
-            gap: 8px;
-            background: rgba(15, 17, 28, 0.6);
-            border-radius: 14px;
-            padding: 6px;
-            border: 1px solid rgba(148, 163, 184, 0.12);
-        }
-        .stTabs [data-baseweb="tab"] {
-            border-radius: 10px !important;
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-        }
-        .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2)) !important;
-            border: none !important;
-            border-radius: 14px !important;
-            font-weight: 700 !important;
-            font-family: 'Outfit', sans-serif !important;
-            padding: 0.65rem 1.5rem !important;
-            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.35);
-        }
-        .stButton > button[kind="primary"]:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 40px rgba(6, 182, 212, 0.4);
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes floatOrb {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(12px, -18px) scale(1.05); }
-        }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 0.9; }
-        }
-        .hero-wrap {
-            position: relative;
-            border-radius: 24px;
-            padding: 2.5rem 2.75rem;
-            margin-bottom: 1.75rem;
-            overflow: hidden;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            animation: fadeUp 0.7s ease-out;
-        }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(120deg, rgba(124,58,237,0.45), rgba(6,182,212,0.35), rgba(244,114,182,0.3));
-            background-size: 200% 200%;
-            animation: gradientShift 8s ease infinite;
-            z-index: 0;
-        }
-        .hero-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(40px);
-            animation: floatOrb 6s ease-in-out infinite;
-            z-index: 0;
-        }
-        .hero-content { position: relative; z-index: 1; }
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.2);
-            margin-bottom: 1rem;
-            animation: pulseGlow 3s ease infinite;
-        }
-        .hero-title {
-            font-size: clamp(2rem, 4vw, 3.1rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin: 0 0 0.75rem 0;
-            background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero-sub {
-            font-size: 1.1rem;
-            color: rgba(241, 245, 249, 0.88);
-            max-width: 720px;
-            line-height: 1.55;
-            margin: 0 0 1.25rem 0;
-        }
-        .hero-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-        .hero-stat {
-            background: rgba(10, 11, 18, 0.45);
-            backdrop-filter: blur(8px);
-            border-radius: 14px;
-            padding: 0.85rem 1.25rem;
-            border: 1px solid rgba(255,255,255,0.1);
-            min-width: 120px;
-        }
-        .hero-stat strong { display: block; font-size: 1.35rem; color: #fff; }
-        .hero-stat span { font-size: 0.8rem; color: rgba(241,245,249,0.7); }
-        .agent-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
-            margin: 1.5rem 0;
-        }
-        .agent-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            border-radius: 18px;
-            padding: 1.1rem 1.2rem;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-            animation: fadeUp 0.6s ease-out both;
-        }
-        .agent-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(124, 58, 237, 0.45);
-        }
-        .agent-card .icon { font-size: 1.75rem; margin-bottom: 0.35rem; }
-        .agent-card h4 { margin: 0 0 0.35rem 0; font-size: 1rem; color: #fff !important; }
-        .agent-card p { margin: 0; font-size: 0.85rem; color: #cbd5e1 !important; line-height: 1.4; }
-        .answer-card {
-            background: linear-gradient(145deg, rgba(52, 211, 153, 0.12), rgba(6, 182, 212, 0.08));
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            border-radius: 18px;
-            padding: 1.25rem 1.35rem;
-            line-height: 1.6;
-            color: #e2e8f0;
-            animation: fadeUp 0.5s ease-out;
-        }
-        .score-ring {
-            text-align: center;
-            padding: 1rem;
-            border-radius: 16px;
-            background: var(--bg-card);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            margin-bottom: 0.75rem;
-        }
-        .score-ring .val { font-size: 1.75rem; font-weight: 800; }
-        .score-ring .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-        .status-pass {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 12px;
-            background: rgba(52, 211, 153, 0.15);
-            border: 1px solid rgba(52, 211, 153, 0.4);
-            color: var(--success);
-            font-weight: 600;
-            animation: fadeUp 0.4s ease;
-        }
-        .status-heal {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 12px;
-            background: rgba(251, 191, 36, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            color: var(--warn);
-            font-weight: 600;
-            animation: fadeUp 0.4s ease;
-        }
-        .flow-line {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 1rem 0 1.5rem 0;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-        .flow-step {
-            padding: 8px 14px;
-            border-radius: 10px;
-            background: rgba(124, 58, 237, 0.2);
-            border: 1px solid rgba(124, 58, 237, 0.35);
-            color: #e9d5ff;
-            font-weight: 600;
-        }
-        .flow-arrow { color: var(--accent-2); font-weight: 700; }
+/* Bespoke components only.
+ *
+ * The palette, radii, fonts, sidebar, inputs, alerts, expanders, dataframes and
+ * metric chrome all moved to .streamlit/config.toml, which is a supported
+ * contract. What is left here is the handful of components Streamlit has no
+ * native equivalent for, plus the accessibility rules below. That is why the
+ * `!important` count and the `data-testid` / `data-baseweb` count both dropped
+ * by roughly an order of magnitude: those selectors are private DOM internals
+ * that are renamed without notice, so the few that remain are named and
+ * justified in the "Streamlit DOM hooks" section at the bottom.
+ *
+ * There is no @import here any more. The Outfit / JetBrains Mono @font-face
+ * rules are declared by [[theme.fontFaces]] against self-hosted woff2 files,
+ * so the first paint no longer blocks on a request to fonts.googleapis.com
+ * that fails outright on an offline or firewalled host.
+ *
+ * NEVER write a "less than" sign anywhere in this file, comments included.
+ * inject_global_styles ships it through st.html, which sanitises with
+ * DOMPurify, and DOMPurify's mXSS guard drops any element whose text contains
+ * that character followed by a letter or a slash. The casualty is not the one
+ * rule -- it is the entire stylesheet, silently, with no console error.
+ */
 
-        /* —— Kill default white chrome (header / toolbar / main shell) —— */
-        header[data-testid="stHeader"] {
-            background: rgba(10, 11, 18, 0.92) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-        }
-        [data-testid="stToolbar"] {
-            background: transparent !important;
-        }
-        [data-testid="stDecoration"] {
-            display: none;
-        }
-        [data-testid="stAppViewContainer"],
-        section[data-testid="stMain"],
-        .main .block-container {
-            background: transparent !important;
-            color: var(--text) !important;
-        }
-        .block-container {
-            padding-top: 1.5rem;
-            max-width: 1200px;
-        }
-        hr {
-            border-color: rgba(148, 163, 184, 0.15) !important;
-        }
+:root {
+  --bg-deep: #0a0b12;
+  --bg-card: rgba(22, 24, 38, 0.72);
+  --bg-card-solid: #161824;
+  --accent-1: #7c3aed;
+  --accent-2: #06b6d4;
+  --accent-3: #f472b6;
+  --text: #f1f5f9;
+  --text-dim: #cbd5e1;
+  /* Mirrors theme.grayTextColor. The former #94a3b8 dropped under 4.5:1 once
+   * the hero gradient lightened the surface behind it. */
+  --muted: #aab7cc;
+  --success: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --hairline: rgba(148, 163, 184, 0.18);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --space-sm: 12px;
+  --type-caption: 0.85rem;
+}
 
-        /* Readable text everywhere (labels, headings, body) */
-        .stApp, .stApp p, .stApp span, .stApp label,
-        .stMarkdown, .stMarkdown p, .stMarkdown li,
-        [data-testid="stWidgetLabel"] p,
-        [data-testid="stMarkdownContainer"] p,
-        h1, h2, h3, h4, h5, h6 {
-            color: #e2e8f0 !important;
-        }
-        [data-testid="stCaptionContainer"], .stCaption, small {
-            color: #94a3b8 !important;
-        }
-        [data-testid="stMetricLabel"] {
-            color: #94a3b8 !important;
-        }
-        [data-testid="stMetricValue"] {
-            color: #f8fafc !important;
-        }
+/* --- Accessibility ------------------------------------------------------- */
 
-        /* Inputs & text areas */
-        .stTextInput input, .stTextArea textarea,
-        [data-baseweb="input"] input,
-        [data-baseweb="textarea"] textarea {
-            background: rgba(22, 24, 38, 0.95) !important;
-            color: #f1f5f9 !important;
-            border: 1px solid rgba(148, 163, 184, 0.28) !important;
-            border-radius: 12px !important;
-        }
-        .stTextInput input::placeholder, .stTextArea textarea::placeholder {
-            color: #64748b !important;
-        }
+/* Streamlit ships no visible focus indicator of its own, so keyboard users had
+ * nothing to follow. Declared once, globally, rather than per component. */
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
-        /* Tabs — inactive vs active */
-        .stTabs [data-baseweb="tab"] {
-            color: #cbd5e1 !important;
-            background: transparent !important;
-        }
-        .stTabs [data-baseweb="tab"][aria-selected="true"] {
-            background: rgba(124, 58, 237, 0.35) !important;
-            color: #ffffff !important;
-        }
-        .stTabs [data-baseweb="tab-panel"] {
-            background: transparent !important;
-        }
+/* Prefixed with .stApp purely for weight: Streamlit's own reset carries
+ * `.st-emotion-cache-xxxxx:focus { outline: none }` at (0,2,0), which outranks a
+ * bare `button:focus-visible` at (0,1,1) and silently erased the ring. The
+ * prefix lifts these to (0,2,1) without resorting to `!important`. */
+.stApp a:focus-visible,
+.stApp button:focus-visible,
+.stApp input:focus-visible,
+.stApp textarea:focus-visible,
+.stApp select:focus-visible,
+.stApp summary:focus-visible,
+.stApp [role="tab"]:focus-visible,
+.stApp [role="button"]:focus-visible,
+.stApp [tabindex]:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.25);
+}
 
-        /* Secondary buttons */
-        .stButton > button[kind="secondary"] {
-            background: rgba(22, 24, 38, 0.9) !important;
-            color: #e2e8f0 !important;
-            border: 1px solid rgba(148, 163, 184, 0.25) !important;
-            border-radius: 12px !important;
-        }
+/* Keyframes stay declared unconditionally; only the `animation` declarations
+ * that use them are gated, in the no-preference block further down. A reader
+ * who asked the OS to reduce motion therefore gets the identical layout with
+ * nothing moving, rather than a stylesheet that has to undo itself. */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-        /* File uploader dropzone */
-        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] {
-            background: rgba(22, 24, 38, 0.85) !important;
-            border: 1px dashed rgba(124, 58, 237, 0.45) !important;
-            border-radius: 14px !important;
-        }
-        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] span,
-        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] small {
-            color: #cbd5e1 !important;
-        }
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
-        /* Alerts — dark-friendly */
-        [data-testid="stAlert"] {
-            background: rgba(22, 24, 38, 0.92) !important;
-            border: 1px solid rgba(148, 163, 184, 0.2) !important;
-            color: #e2e8f0 !important;
-        }
-        [data-testid="stAlert"] * {
-            color: inherit !important;
-        }
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12px, -18px) scale(1.05); }
+}
 
-        /* Expanders & status */
-        [data-testid="stExpander"] details {
-            background: rgba(22, 24, 38, 0.65) !important;
-            border: 1px solid rgba(148, 163, 184, 0.15) !important;
-            border-radius: 12px !important;
-        }
-        [data-testid="stExpander"] summary {
-            color: #e2e8f0 !important;
-        }
-        [data-testid="stStatusWidget"] {
-            background: rgba(22, 24, 38, 0.85) !important;
-            border-radius: 12px !important;
-        }
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
 
-        /* Dataframe */
-        [data-testid="stDataFrame"] {
-            background: rgba(22, 24, 38, 0.6) !important;
-            border-radius: 12px;
-        }
+/* --- App surface -------------------------------------------------------- */
 
-        /* Sidebar collapse control */
-        button[kind="header"] {
-            color: #e2e8f0 !important;
-        }
+.stApp {
+  background:
+    radial-gradient(ellipse 120% 80% at 10% -20%, rgba(124, 58, 237, 0.35), transparent 50%),
+    radial-gradient(ellipse 90% 60% at 90% 0%, rgba(6, 182, 212, 0.25), transparent 45%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(244, 114, 182, 0.12), transparent 50%),
+    var(--bg-deep);
+  color: var(--text);
+}
 
-        #MainMenu { visibility: hidden; }
-        footer { visibility: hidden; }
-        header[data-testid="stHeader"] a { color: #cbd5e1 !important; }
-        
+/* --- Hero --------------------------------------------------------------- */
+
+.hero-wrap {
+  position: relative;
+  border-radius: 24px;
+  padding: 2.5rem 2.75rem;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.45), rgba(6, 182, 212, 0.35), rgba(244, 114, 182, 0.3));
+  background-size: 200% 200%;
+  z-index: 0;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.75rem 0;
+  /* The colour is the fallback that survives when the clip below does not. */
+  color: #ffffff;
+  background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 720px;
+  line-height: 1.55;
+  margin: 0 0 1.25rem 0;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.hero-stat {
+  background: rgba(10, 11, 18, 0.5);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  min-width: 120px;
+}
+
+.hero-stat strong {
+  display: block;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.hero-stat span {
+  font-size: 0.8rem;
+  color: rgba(241, 245, 249, 0.78);
+}
+
+/* --- Pipeline flow ------------------------------------------------------ */
+
+.flow-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 1.5rem 0;
+  font-size: var(--type-caption);
+  color: var(--muted);
+}
+
+.flow-step {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.2);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  color: #e9d5ff;
+  font-weight: 600;
+}
+
+.flow-step.flow-heal {
+  background: rgba(244, 114, 182, 0.2);
+  border-color: rgba(244, 114, 182, 0.45);
+  color: #fbcfe8;
+}
+
+.flow-arrow {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+/* --- Agent cards -------------------------------------------------------- */
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 1.5rem 0;
+}
+
+.agent-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.agent-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.5);
+}
+
+.agent-card .icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.agent-card h4 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.agent-card p {
+  margin: 0;
+  font-size: var(--type-caption);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* --- Answer card -------------------------------------------------------- */
+
+/* Targeted through st.container(key="answer-card-{turn}"), whose `.st-key-*`
+ * class is a documented Streamlit API, so the answer markdown is rendered by
+ * st.markdown with HTML disabled instead of being escaped into a hand-built
+ * div. The substring match is what lets every chat turn carry its own unique
+ * container key, which Streamlit requires. */
+[class*="st-key-answer-card-"] {
+  background: linear-gradient(145deg, rgba(52, 211, 153, 0.12), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.3rem;
+  line-height: 1.6;
+}
+
+[class*="st-key-answer-card-"] p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Status pills ------------------------------------------------------- */
+
+.status-pass,
+.status-heal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.status-pass {
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--success);
+}
+
+.status-heal {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--warn);
+}
+
+.pass-banner {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.2), rgba(6, 182, 212, 0.15));
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.stack-card {
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  margin-bottom: var(--space-sm);
+}
+
+.stack-card strong {
+  color: #e9d5ff;
+}
+
+.stack-card span {
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.warn-callout {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+  margin-bottom: 1rem;
+}
+
+/* --- Live stage tracker ------------------------------------------------- */
+
+.stage-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.92rem;
+}
+
+.stage-glyph {
+  width: 1.4em;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.stage-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stage-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.stage-time {
+  margin-left: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  flex: 0 0 auto;
+}
+
+.stage-row.is-idle .stage-name {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stage-row.is-failed .stage-name {
+  color: var(--danger);
+}
+
+/* --- Source citation cards ---------------------------------------------- */
+
+.source-card {
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent-2);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.source-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.source-file {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: #e9d5ff;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.source-chip {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.16);
+  border: 1px solid rgba(6, 182, 212, 0.38);
+  color: #a5f3fc;
+  white-space: nowrap;
+}
+
+.source-chip.is-unmeasured {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.34);
+  color: var(--muted);
+}
+
+.source-body {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* --- Self-healing panel ------------------------------------------------- */
+
+.heal-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(244, 114, 182, 0.4);
+  background: linear-gradient(145deg, rgba(244, 114, 182, 0.12), rgba(124, 58, 237, 0.1));
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.heal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fbcfe8;
+  margin: 0 0 0.35rem 0;
+}
+
+.heal-sub {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.heal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.9rem;
+}
+
+.heal-stat {
+  background: rgba(10, 11, 18, 0.5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  min-width: 130px;
+}
+
+.heal-stat strong {
+  display: block;
+  font-size: 1.15rem;
+  font-family: "JetBrains Mono", monospace;
+  color: #ffffff;
+}
+
+.heal-stat span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.heal-stat.is-up strong { color: var(--success); }
+.heal-stat.is-down strong { color: var(--danger); }
+
+/* --- Prompt diff -------------------------------------------------------- */
+
+.diff-block {
+  background: #11131f;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.4rem;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.diff-line {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 1px 0.7rem;
+  margin: 0;
+  border-left: 3px solid transparent;
+}
+
+.diff-line.is-add {
+  background: rgba(52, 211, 153, 0.12);
+  border-left-color: var(--success);
+  color: #a7f3d0;
+}
+
+.diff-line.is-del {
+  background: rgba(248, 113, 113, 0.12);
+  border-left-color: var(--danger);
+  color: #fecaca;
+}
+
+.diff-line.is-meta {
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.diff-line.is-ctx {
+  color: var(--text-dim);
+}
+
+/* --- Score panel -------------------------------------------------------- */
+
+.score-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 0.2rem 0.6rem 0.2rem;
+}
+
+.score-note .unmeasured {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.kb-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
+
+/* --- Cost and usage readout --------------------------------------------- */
+
+/* The per-run spend strip, and the ledger's own row of tiles. Deliberately
+ * quieter than .heal-stat -- one accent edge instead of a filled gradient
+ * panel -- because on the answer tab the answer is the subject and the money
+ * is the margin note. Same accent as .source-chip, so the two secondary
+ * readouts under an answer read as one family. */
+.cost-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0.8rem 0 0.3rem 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent-2);
+  background: rgba(6, 182, 212, 0.07);
+}
+
+.cost-stat {
+  min-width: 104px;
+  flex: 1 1 104px;
+}
+
+.cost-stat strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  color: #a5f3fc;
+  word-break: break-all;
+}
+
+.cost-stat span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+/* An unknown cost is coloured as a warning rather than set in the figure
+ * style, so it can never be skimmed as a very cheap run. */
+.cost-stat.is-unknown strong {
+  color: var(--warn);
+  font-size: 0.82rem;
+  font-family: inherit;
+}
+
+/* --- Motion ------------------------------------------------------------- */
+
+/* Opt-in rather than opt-out: a reader who has asked for reduced motion never
+ * has an `animation` applied in the first place, so there is nothing for a
+ * `prefers-reduced-motion: reduce` override to have to win against. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wrap { animation: fadeUp 0.7s ease-out; }
+  .hero-bg { animation: gradientShift 8s ease infinite; }
+  .hero-orb { animation: floatOrb 6s ease-in-out infinite; }
+  .hero-badge { animation: pulseGlow 3s ease infinite; }
+  .agent-card { animation: fadeUp 0.6s ease-out both; }
+  [class*="st-key-answer-card-"] { animation: fadeUp 0.5s ease-out; }
+  .status-pass,
+  .status-heal { animation: fadeUp 0.4s ease; }
+  .pass-banner { animation: fadeUp 0.5s ease-out; }
+  .heal-panel { animation: fadeUp 0.5s ease-out; }
+  .source-card { animation: fadeUp 0.4s ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-card { transition: none; }
+  .agent-card:hover { transform: none; }
+}
+
+/* --- Forced / high contrast --------------------------------------------- */
+
+/* `-webkit-text-fill-color: transparent` survives forced-colors mode while the
+ * clipped gradient behind it does not, so the headline would render as an
+ * invisible block. Both modes fall back to plain system text. */
+@media (forced-colors: active) {
+  .hero-title {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+
+  .hero-bg,
+  .hero-orb { display: none; }
+
+  .diff-line.is-add::before { content: "+ "; }
+  .diff-line.is-del::before { content: "- "; }
+}
+
+@media (prefers-contrast: more) {
+  .hero-title {
+    background: none;
+    -webkit-text-fill-color: #ffffff;
+    color: #ffffff;
+  }
+
+  .hero-bg { opacity: 0.55; }
+
+  :root {
+    --muted: #d4dced;
+    --text-dim: #eef2f8;
+    --hairline: rgba(226, 232, 240, 0.55);
+  }
+}
+
+/* --- Streamlit DOM hooks ------------------------------------------------ */
+
+/* The complete remaining set, down from roughly twenty. Each is either an ARIA
+ * role (a stability contract Streamlit cannot quietly rename) or is called out
+ * below as a known private name with no native option behind it. */
+
+/* Tabs are selected on `role`, not on the former `data-baseweb="tab"`. */
+[role="tablist"] {
+  gap: 8px;
+  background: rgba(15, 17, 28, 0.6);
+  border-radius: 14px;
+  padding: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+[role="tab"] {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+[role="tab"][aria-selected="true"] {
+  background: rgba(124, 58, 237, 0.35);
+  color: #ffffff;
+}
+
+/* Private: `stDecoration` is the 4px gradient strip pinned above the header and
+ * there is no theme option that removes it. Losing this rule costs a stray bar,
+ * not a broken layout, which is the bar every selector in this section has to
+ * clear. */
+[data-testid="stDecoration"] {
+  display: none;
+}
+
+#MainMenu,
+footer {
+  visibility: hidden;
+}
+
+.block-container {
+  padding-top: 1.5rem;
+  max-width: 1200px;
+}
+
+hr {
+  border-color: var(--hairline);
+}

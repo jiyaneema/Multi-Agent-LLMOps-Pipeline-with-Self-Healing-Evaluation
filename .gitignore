@@ -3,8 +3,19 @@ __pycache__/
 *.pyc
 chroma_db/
 .chroma/
+qdrant_db/
 *.egg-info/
 dist/
 build/
 .DS_Store
 *.log
+
+# Run artifacts: per-machine history, not source. The -wal/-shm siblings are
+# SQLite's own journal files and are meaningless away from their database.
+storage/*.db
+storage/*.db-wal
+storage/*.db-shm
+prompts/versions/
+
+# Agent tooling session state, not part of the project.
+.omo/

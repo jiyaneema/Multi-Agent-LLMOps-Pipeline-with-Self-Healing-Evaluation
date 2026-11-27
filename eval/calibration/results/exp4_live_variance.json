@@ -1,0 +1,167 @@
+{
+  "repeats_requested": 3,
+  "stored_answer_sources": {
+    "26": "2026-11-26T07:23:38.102383+00:00",
+    "25": "2026-11-26T07:23:18.341035+00:00",
+    "27": "2026-11-26T07:23:53.382740+00:00",
+    "28": "2026-11-26T07:24:00.681502+00:00"
+  },
+  "rows": [
+    {
+      "task_id": "stored-25-r1",
+      "question_id": 25,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 1,
+      "question": "Combining the AI fundamentals and LLM concepts documents, how does the self-supervised learning category relate to the way large language models are pretrained?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-25-r2",
+      "question_id": 25,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 2,
+      "question": "Combining the AI fundamentals and LLM concepts documents, how does the self-supervised learning category relate to the way large language models are pretrained?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-25-r3",
+      "question_id": 25,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 3,
+      "question": "Combining the AI fundamentals and LLM concepts documents, how does the self-supervised learning category relate to the way large language models are pretrained?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-26-r1",
+      "question_id": 26,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 1,
+      "question": "The AI fundamentals document warns that a model can be accurate overall yet brittle under distribution shifts. According to the MLOps guide, what should teams monitor in production to catch that, and why is tracking service uptime not enough?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-26-r2",
+      "question_id": 26,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 2,
+      "question": "The AI fundamentals document warns that a model can be accurate overall yet brittle under distribution shifts. According to the MLOps guide, what should teams monitor in production to catch that, and why is tracking service uptime not enough?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-26-r3",
+      "question_id": 26,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 3,
+      "question": "The AI fundamentals document warns that a model can be accurate overall yet brittle under distribution shifts. According to the MLOps guide, what should teams monitor in production to catch that, and why is tracking service uptime not enough?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-27-r1",
+      "question_id": 27,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 1,
+      "question": "Using both the AI fundamentals and LLM concepts documents, explain why transformer architectures displaced recurrent neural networks for language tasks.",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-27-r2",
+      "question_id": 27,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 2,
+      "question": "Using both the AI fundamentals and LLM concepts documents, explain why transformer architectures displaced recurrent neural networks for language tasks.",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-27-r3",
+      "question_id": 27,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 3,
+      "question": "Using both the AI fundamentals and LLM concepts documents, explain why transformer architectures displaced recurrent neural networks for language tasks.",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-28-r1",
+      "question_id": 28,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 1,
+      "question": "Drawing on the LLM concepts and MLOps guide documents, why is continuous retraining a heavier commitment for a fully fine-tuned model than refreshing a RAG knowledge base?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-28-r2",
+      "question_id": 28,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 2,
+      "question": "Drawing on the LLM concepts and MLOps guide documents, why is continuous retraining a heavier commitment for a fully fine-tuned model than refreshing a RAG knowledge base?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    },
+    {
+      "task_id": "stored-28-r3",
+      "question_id": 28,
+      "category": "multi_hop",
+      "response_kind": "stored_model_answer",
+      "repeat": 3,
+      "question": "Drawing on the LLM concepts and MLOps guide documents, why is continuous retraining a heavier commitment for a fully fine-tuned model than refreshing a RAG knowledge base?",
+      "measurement": {
+        "score": null,
+        "unmeasured_reason": "not attempted: judge unreachable after 2 consecutive failures -- OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}"
+      },
+      "capture": null
+    }
+  ]
+}
